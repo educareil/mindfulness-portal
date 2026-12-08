@@ -86,8 +86,12 @@ export default function EntityForm() {
       : await supabase.from(entity.table).update(row).eq('id', id!).select('id').single();
     setSaving(false);
     if (res.error) {
-      const hint = res.error.message.includes('research_needs_source') ? ' בסיכום מחקר חובה למלא קישור למקור ושנה.' : '';
-      setMessage({ kind: 'error', text: `השמירה נכשלה.${hint} (${res.error.message})` });
+      // הודעות ידידותיות לשגיאות מוכרות; הפרטים הטכניים נשארים בקונסול
+      console.error(res.error.message);
+      const text = res.error.message.includes('research_needs_source')
+        ? 'אופס, השמירה נכשלה! אין מה לדאוג, צריך רק לצרף את הפרטים: שם, קישור ושנת המקור.'
+        : 'אופס, השמירה נכשלה. בדקו שכל שדות החובה מולאו ונסו שוב. אם זה חוזר, צלמו את המסך ושלחו לנו.';
+      setMessage({ kind: 'error', text });
       return;
     }
     setMessage({ kind: 'ok', text: 'נשמר.' });

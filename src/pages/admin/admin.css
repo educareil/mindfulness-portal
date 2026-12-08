@@ -1,0 +1,40 @@
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.admin-head h1 { margin: 0; }
+.admin-filter { display: inline-flex; align-items: center; gap: var(--s-3); margin-block: var(--s-5); font-weight: 700; font-size: 0.95rem; }
+.admin-filter select, .admin-form select, .admin-form textarea {
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px var(--s-4);
+  border-radius: var(--r-field);
+  border: 1.5px solid var(--field-border);
+  background: var(--bg-surface);
+  color: var(--text);
+}
+.table-wrap { overflow-x: auto; background: var(--bg-surface); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { text-align: right; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+.admin-table th { font-size: 0.9rem; color: var(--text-muted); }
+.status-published, .status-approved { background: #e3f1d6; }
+.status-pending { background: #fff2cc; }
+.status-rejected { background: #fde3da; }
+
+.narrow-wide { max-width: 800px; }
+.admin-form .field { display: flex; flex-direction: column; gap: var(--s-1); }
+.admin-form .field-check { flex-direction: row; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.admin-form .field-check input { width: 20px; height: 20px; }
+.admin-form .help { font-size: 0.85rem; color: var(--text-muted); flex-basis: 100%; }
+.admin-form textarea { resize: vertical; line-height: 1.6; }
+.codes { border: 0; padding: 0; margin: 0; }
+.codes legend { font-weight: 700; font-size: 0.95rem; margin-bottom: var(--s-2); padding: 0; }
+.code-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  padding: 6px var(--s-3); border-radius: var(--r-pill); border: 1.5px solid var(--line);
+  font-size: 0.9rem; font-weight: 700; cursor: pointer; min-height: 36px;
+}
+.chip.on { background: var(--edu-green-dark); border-color: var(--edu-green-dark); color: #fff; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip:focus-within { box-shadow: var(--focus-ring); }
+.admin-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+.btn-danger { background: #9b2c0f; color: #fff; }
+.form-ok { color: var(--edu-green-dark); font-weight: 700; margin: 0; }

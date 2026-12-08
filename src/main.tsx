@@ -19,6 +19,8 @@ import NotFound from './pages/NotFound';
 import Login from './pages/Login';
 import Account from './pages/Account';
 import Admin from './pages/Admin';
+import EntityList from './pages/admin/EntityList';
+import EntityForm from './pages/admin/EntityForm';
 import { AuthProvider, RequireAdmin, RequireAuth } from './lib/auth';
 
 const custom = new Set(['/', '/login', '/account', '/admin']);
@@ -36,6 +38,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/login" element={<Login />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
+          <Route path="/admin/:entity" element={<RequireAdmin><EntityList /></RequireAdmin>} />
+          <Route path="/admin/:entity/:id" element={<RequireAdmin><EntityForm /></RequireAdmin>} />
           {sitePages
             .filter((p) => !custom.has(p.path))
             .map((p) => (

@@ -58,10 +58,6 @@ export default function Home() {
         <div><span className="stat"><bdi>2,000+</bdi></span><span className="muted">אנשי מקצוע שהוכשרו</span></div>
         <div><span className="stat"><bdi>200,000+</bdi></span><span className="muted">ילדים ובני נוער</span></div>
         <div><span className="stat"><bdi>85</bdi></span><span className="muted">מוסדות</span></div>
-        <div className="trust-partners">
-          <strong>בשיתוף אוניברסיטת תל אביב והמכון לחיים ותודעה</strong>
-          <span className="muted">התכנית לבתי ספר מוכרת על ידי משרד החינוך</span>
-        </div>
       </section>
     </>
   );

@@ -63,4 +63,3 @@
 }
 .trust > div { display: flex; flex-direction: column; }
 .stat { font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; }
-.trust-partners { max-width: 380px; font-size: 0.9rem; }

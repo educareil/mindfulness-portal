@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { entityByTable, type Field, type Option } from './entities';
@@ -39,6 +39,12 @@ export default function EntityForm() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const topMsg = useRef<HTMLParagraphElement>(null);
+
+  // אחרי שמירה: גלילה להודעה בראש הדף
+  useEffect(() => {
+    if (message) topMsg.current?.scrollIntoView({ block: 'center' });
+  }, [message]);
 
   // טבלאות הקוד (קהלים, צרכים, גילאים, סוגי תרגול)
   useEffect(() => {
@@ -54,6 +60,7 @@ export default function EntityForm() {
       setValues({ ...entity.defaults });
       return;
     }
+    if ((window.history.state?.usr as { saved?: boolean } | undefined)?.saved) setMessage({ kind: 'ok', text: 'נשמר.' });
     supabase.from(entity.table).select('*').eq('id', id!).maybeSingle().then(({ data, error }) => {
       if (error || !data) setMessage({ kind: 'error', text: 'הרשומה לא נמצאה.' });
       setValues((data as Values) ?? {});
@@ -84,7 +91,7 @@ export default function EntityForm() {
       return;
     }
     setMessage({ kind: 'ok', text: 'נשמר.' });
-    if (isNew && res.data) navigate(`/admin/${entity.table}/${res.data.id}`, { replace: true });
+    if (isNew && res.data) navigate(`/admin/${entity.table}/${res.data.id}`, { replace: true, state: { saved: true, keepScroll: true } });
   };
 
   const remove = async () => {
@@ -97,6 +104,12 @@ export default function EntityForm() {
     <section className="container page narrow-wide">
       <p><Link to={`/admin/${entity.table}`}>{entity.label}</Link></p>
       <h1>{isNew ? `${entity.singular} חדש` : String(values[entity.titleField] || entity.singular)}</h1>
+
+      {message && (
+        <p ref={topMsg} tabIndex={-1} role={message.kind === 'error' ? 'alert' : 'status'} className={message.kind === 'error' ? 'form-error banner' : 'form-ok banner'}>
+          {message.text}
+        </p>
+      )}
 
       <form className="card admin-form form-card" onSubmit={save}>
         <div className="field">

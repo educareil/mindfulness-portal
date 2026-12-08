@@ -38,3 +38,5 @@
 .admin-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
 .btn-danger { background: #9b2c0f; color: #fff; }
 .form-ok { color: var(--edu-green-dark); font-weight: 700; margin: 0; }
+.banner { padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--bg-subtle); margin-bottom: var(--s-4); }
+.form-error.banner { background: #fde3da; }

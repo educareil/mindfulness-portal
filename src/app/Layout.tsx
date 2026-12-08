@@ -21,7 +21,7 @@ function Wordmark() {
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const { session, profile } = useAuth();
 
   // סגירת התפריט וכותרת עמוד מעודכנת בכל מעבר עמוד
@@ -29,7 +29,8 @@ export default function Layout() {
     setMenuOpen(false);
     const page = sitePages.find((p) => p.path === pathname);
     document.title = page && page.path !== '/' ? `${page.title} | ${SITE_NAME}` : SITE_NAME;
-    window.scrollTo(0, 0);
+    if (!(state as { keepScroll?: boolean } | null)?.keepScroll) window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (

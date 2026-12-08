@@ -1,0 +1,17 @@
+.kind-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-5); }
+.aud-select {
+  font: inherit; font-size: 0.9rem; font-weight: 700; min-height: 36px;
+  padding: 4px var(--s-3); border-radius: var(--r-pill);
+  border: 1.5px solid var(--line); background: var(--bg-surface); color: var(--text);
+  margin-inline-start: auto;
+}
+.article-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--s-4); }
+.article-card { display: flex; flex-direction: column; gap: var(--s-2); height: 100%; text-decoration: none; color: var(--text); }
+.article-card:hover { box-shadow: var(--shadow-lift); }
+.article-by { font-size: 0.88rem; }
+
+.article-body { font-size: 1.08rem; line-height: 1.75; }
+.article-body h2 { font-size: 1.4rem; margin-top: var(--s-6); }
+.article-body ul { padding-inline-start: 1.4em; }
+.source-box { margin-top: var(--s-6); border-inline-start: 4px solid var(--edu-teal); }
+.source-box h2 { font-size: 1.1rem; margin-top: 0; }

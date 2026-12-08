@@ -24,21 +24,27 @@ const env = { ...readEnv('.env.production'), ...process.env } as Record<string, 
 type Entry = { path: string; title: string; description: string };
 const entries: Entry[] = sitePages.map((p) => ({ path: p.path, title: p.path === '/' ? SITE_NAME : `${p.title} | ${SITE_NAME}`, description: p.description }));
 
-try {
-  const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/practices?select=id,title,intro&status=eq.published`, {
-    headers: { apikey: env.VITE_SUPABASE_ANON_KEY },
-  });
-  if (res.ok) {
-    const rows = (await res.json()) as { id: string; title: string; intro: string | null }[];
-    for (const r of rows) {
-      entries.push({ path: `/practices/${r.id}`, title: `${r.title} | ${SITE_NAME}`, description: r.intro || `תרגול מיינדפולנס מונחה: ${r.title}` });
+// תוכן מפורסם מ-Supabase: עמוד סטטי לכל פריט
+const dynamic = [
+  { table: 'practices', fields: 'id,title,intro', prefix: '/practices', desc: (r: Row) => r.intro || `תרגול מיינדפולנס מונחה: ${r.title}` },
+  { table: 'articles', fields: 'id,title,summary', prefix: '/knowledge', desc: (r: Row) => r.summary || `${r.title}: ידע ומחקר על מיינדפולנס` },
+];
+type Row = { id: string; title: string; intro?: string | null; summary?: string | null };
+for (const d of dynamic) {
+  try {
+    const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${d.table}?select=${d.fields}&status=eq.published`, {
+      headers: { apikey: env.VITE_SUPABASE_ANON_KEY },
+    });
+    if (!res.ok) {
+      console.warn(`לא הצלחתי לקרוא ${d.table}:`, res.status);
+      continue;
     }
-    console.log(`נוספו ${rows.length} עמודי תרגול`);
-  } else {
-    console.warn('לא הצלחתי לקרוא תרגולים מ-Supabase:', res.status);
+    const rows = (await res.json()) as Row[];
+    for (const r of rows) entries.push({ path: `${d.prefix}/${r.id}`, title: `${r.title} | ${SITE_NAME}`, description: d.desc(r) });
+    console.log(`נוספו ${rows.length} עמודים מ-${d.table}`);
+  } catch (e) {
+    console.warn(`לא הצלחתי לקרוא ${d.table}:`, (e as Error).message);
   }
-} catch (e) {
-  console.warn('לא הצלחתי לקרוא תרגולים מ-Supabase:', (e as Error).message);
 }
 
 for (const e of entries) {

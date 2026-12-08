@@ -72,7 +72,7 @@ export const entities: Entity[] = [
         { value: 'article', label: 'מאמר' }, { value: 'academic', label: 'חומר אקדמי' }, { value: 'research_summary', label: 'סיכום מחקר' },
       ] },
       { name: 'summary', label: 'תקציר', type: 'textarea' },
-      { name: 'body', label: 'גוף המאמר', type: 'textarea' },
+      { name: 'body', label: 'גוף המאמר', type: 'textarea', help: 'שורה ריקה בין פסקאות. כותרת ביניים: שורה שמתחילה ב-## ורווח. רשימה: שורות שמתחילות במקף ורווח.' },
       { name: 'author_name', label: 'כותב', type: 'text' },
       { name: 'audiences', label: 'קהל', type: 'codes', table: 'audiences' },
       { name: 'source_name', label: 'שם המקור', type: 'text' },

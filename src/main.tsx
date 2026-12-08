@@ -16,18 +16,28 @@ import { sitePages } from './app/siteMap';
 import Home from './pages/Home';
 import ComingSoon from './pages/ComingSoon';
 import NotFound from './pages/NotFound';
+import Login from './pages/Login';
+import Account from './pages/Account';
+import Admin from './pages/Admin';
+import { AuthProvider, RequireAdmin, RequireAuth } from './lib/auth';
+
+const custom = new Set(['/', '/login', '/account', '/admin']);
 
 // basename תואם ל-base של Vite (שורש הדומיין או תת-תיקייה ב-GitHub Pages)
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <AuthProvider>
     <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
+          <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
           {sitePages
-            .filter((p) => p.path !== '/')
+            .filter((p) => !custom.has(p.path))
             .map((p) => (
               <Route key={p.path} path={p.path} element={<ComingSoon />} />
             ))}
@@ -35,5 +45,6 @@ createRoot(document.getElementById('root')!).render(
         </Route>
       </Routes>
     </BrowserRouter>
+    </AuthProvider>
   </StrictMode>,
 );

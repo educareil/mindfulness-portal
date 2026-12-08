@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { navPages, sitePages, SITE_NAME } from './siteMap';
+import { useAuth } from '../lib/auth';
 import './layout.css';
 
 export const DISCLAIMER = 'התוכן באתר אינו תחליף לייעוץ, אבחון או טיפול מקצועי.';
@@ -21,6 +22,7 @@ function Wordmark() {
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { session, profile } = useAuth();
 
   // סגירת התפריט וכותרת עמוד מעודכנת בכל מעבר עמוד
   useEffect(() => {
@@ -62,8 +64,19 @@ export default function Layout() {
               ))}
             </ul>
             <div className="nav-actions">
-              <Link to="/login" className="btn btn-secondary btn-sm">כניסה</Link>
-              <Link to="/login?mode=signup" className="btn btn-primary btn-sm">הצטרפות חינם</Link>
+              {session ? (
+                <>
+                  {profile?.role === 'admin' && (
+                    <Link to="/admin" className="btn btn-secondary btn-sm">ניהול</Link>
+                  )}
+                  <Link to="/account" className="btn btn-primary btn-sm">האזור האישי</Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="btn btn-secondary btn-sm">כניסה</Link>
+                  <Link to="/login?mode=signup" className="btn btn-primary btn-sm">הצטרפות חינם</Link>
+                </>
+              )}
             </div>
           </nav>
         </div>

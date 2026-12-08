@@ -1,0 +1,39 @@
+# בדיקות בכל שינוי: הקוד נבנה, ובדיקות ההרשאה עוברות מול מסד נתונים מקומי.
+# המסד המקומי נבנה מקובצי ה-migrations שבמאגר. אין כאן גישה לפרויקט האמיתי ואין סודות.
+name: בדיקות
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: בנייה
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  rls:
+    name: בדיקות הרשאה
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: הפעלת Supabase מקומי והרצת ה-migrations
+        run: supabase start
+      - name: בדיקות RLS
+        run: psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/tests/rls.sql
+      - if: always()
+        run: supabase stop --no-backup

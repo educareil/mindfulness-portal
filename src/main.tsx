@@ -19,11 +19,13 @@ import NotFound from './pages/NotFound';
 import Login from './pages/Login';
 import Account from './pages/Account';
 import Admin from './pages/Admin';
+import Library from './pages/practices/Library';
+import PracticePage from './pages/practices/PracticePage';
 import EntityList from './pages/admin/EntityList';
 import EntityForm from './pages/admin/EntityForm';
 import { AuthProvider, RequireAdmin, RequireAuth } from './lib/auth';
 
-const custom = new Set(['/', '/login', '/account', '/admin']);
+const custom = new Set(['/', '/login', '/account', '/admin', '/practices']);
 
 // basename תואם ל-base של Vite (שורש הדומיין או תת-תיקייה ב-GitHub Pages)
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -36,6 +38,8 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/practices" element={<Library />} />
+          <Route path="/practices/:id" element={<PracticePage />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
           <Route path="/admin/:entity" element={<RequireAdmin><EntityList /></RequireAdmin>} />

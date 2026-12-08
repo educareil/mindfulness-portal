@@ -9,7 +9,8 @@ export type Field =
   | { name: string; label: string; type: 'codes'; table: 'audiences' | 'needs' | 'age_ranges'; help?: string }
   | { name: string; label: string; type: 'code'; table: 'practice_categories'; help?: string }
   | { name: string; label: string; type: 'tags'; help?: string }
-  | { name: string; label: string; type: 'datetime' | 'date'; required?: boolean; help?: string };
+  | { name: string; label: string; type: 'datetime' | 'date'; required?: boolean; help?: string }
+  | { name: string; label: string; type: 'audio'; help?: string };
 
 export type Entity = {
   table: string;
@@ -52,7 +53,7 @@ export const entities: Entity[] = [
       ] },
       { name: 'duration_sec', label: 'משך בשניות', type: 'number', help: 'לדוגמה: 300 לחמש דקות' },
       { name: 'guide_name', label: 'שם המנחה', type: 'text' },
-      { name: 'audio_path', label: 'נתיב קובץ השמע', type: 'text', help: 'העלאת קבצים תיבנה בשלב 1' },
+      { name: 'audio_path', label: 'קובץ שמע', type: 'audio', help: 'MP3 או M4A. בתרגול "למנויים בלבד" מסמנים את התיבה לפני ההעלאה, והקובץ נשמר באחסון סגור.' },
       { name: 'is_featured', label: 'תרגול היום', type: 'boolean' },
       { name: 'is_premium', label: 'למנויים בלבד', type: 'boolean' },
       { name: 'is_sample', label: 'תוכן לדוגמה', type: 'boolean' },

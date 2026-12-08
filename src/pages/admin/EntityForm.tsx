@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import React, { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { entityByTable, type Field, type Option } from './entities';
@@ -120,7 +120,7 @@ export default function EntityForm() {
         </div>
 
         {entity.fields.map((f) => (
-          <FieldInput key={f.name} field={f} value={values[f.name]} codes={codes} onChange={(v) => set(f.name, v)} />
+          <FieldInput key={f.name} field={f} value={values[f.name]} values={values} codes={codes} onChange={(v) => set(f.name, v)} />
         ))}
 
         {message && <p role={message.kind === 'error' ? 'alert' : 'status'} className={message.kind === 'error' ? 'form-error' : 'form-ok'}>{message.text}</p>}
@@ -141,7 +141,7 @@ export default function EntityForm() {
   );
 }
 
-function FieldInput({ field: f, value, codes, onChange }: { field: Field; value: unknown; codes: Codes; onChange: (v: unknown) => void }) {
+function FieldInput({ field: f, value, values, codes, onChange }: { field: Field; value: unknown; values: Values; codes: Codes; onChange: (v: unknown) => void }) {
   const id = `f-${f.name}`;
   const help = f.help ? <span className="help" id={`${id}-help`}>{f.help}</span> : null;
   const describedBy = f.help ? `${id}-help` : undefined;
@@ -207,9 +207,41 @@ function FieldInput({ field: f, value, codes, onChange }: { field: Field; value:
     }
     case 'datetime':
       return <div className="field">{label}<input id={id} type="datetime-local" required={required} value={toLocalInput(value)} onChange={(e) => onChange(e.target.value)} />{help}</div>;
+    case 'audio':
+      return <AudioField id={id} label={f.label} help={help} value={value as string | null} premium={Boolean(values.is_premium)} onChange={onChange} />;
     case 'date':
       return <div className="field">{label}<input id={id} type="date" required={required} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />{help}</div>;
     default:
       return <div className="field">{label}<input id={id} type={f.type} dir={f.type === 'text' ? undefined : 'ltr'} required={required} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy} />{help}</div>;
   }
+}
+
+function AudioField({ id, label, help, value, premium, onChange }: { id: string; label: string; help: React.ReactNode; value: string | null; premium: boolean; onChange: (v: unknown) => void }) {
+  const [state, setState] = useState<'idle' | 'uploading' | 'error'>('idle');
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    setState('uploading');
+    const bucket = premium ? 'premium-audio' : 'public-audio';
+    const ext = (file.name.split('.').pop() || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const name = `${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from(bucket).upload(name, file, { contentType: file.type || 'audio/mpeg' });
+    if (error) {
+      console.error(error.message);
+      setState('error');
+      return;
+    }
+    onChange(`${bucket}/${name}`);
+    setState('idle');
+  };
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {value && <p className="muted" style={{ margin: 0 }}>קובץ נוכחי: <bdi>{value}</bdi> <button type="button" className="btn btn-secondary btn-sm" onClick={() => onChange(null)}>הסרה</button></p>}
+      <input id={id} type="file" accept="audio/*" onChange={(e) => upload(e.target.files?.[0])} disabled={state === 'uploading'} />
+      {state === 'uploading' && <span role="status">מעלה את הקובץ...</span>}
+      {state === 'error' && <span role="alert" className="form-error">ההעלאה נכשלה. נסו שוב.</span>}
+      {help}
+      <span className="help">אחרי ההעלאה לוחצים "שמירה".</span>
+    </div>
+  );
 }

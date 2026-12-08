@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../lib/supabase';
+import { formatDuration, PRACTICE_FIELDS, type Practice } from '../lib/practices';
 import './home.css';
 
 const audiences = [
@@ -15,6 +18,20 @@ const audiences = [
 const dots = ['var(--edu-green-light)', 'var(--edu-teal)', 'var(--edu-yellow)', 'var(--edu-orange)'];
 
 export default function Home() {
+  const [today, setToday] = useState<Practice | null | undefined>(undefined);
+
+  // תרגול היום: תרגול מסומן, ואם אין, התרגול האחרון שפורסם
+  useEffect(() => {
+    supabase
+      .from('practices')
+      .select(PRACTICE_FIELDS)
+      .eq('status', 'published')
+      .order('is_featured', { ascending: false })
+      .order('published_at', { ascending: false })
+      .limit(1)
+      .then(({ data }) => setToday(((data as Practice[]) ?? [])[0] ?? null));
+  }, []);
+
   return (
     <>
       <section className="container hero">
@@ -33,8 +50,19 @@ export default function Home() {
         <div className="hero-card card" aria-label="תרגול היום">
           <span className="hero-sun" aria-hidden="true" />
           <p className="eyebrow">תרגול היום</p>
-          <h2>ספריית התרגולים בדרך</h2>
-          <p className="muted">כאן יופיע בכל יום תרגול קצר שנבחר בשבילכם.</p>
+          {today ? (
+            <>
+              <h2>{today.title}</h2>
+              {today.intro && <p className="muted">{today.intro}</p>}
+              <p className="muted">{formatDuration(today.duration_sec)}</p>
+              <Link to={`/practices/${today.id}`} className="btn btn-primary">לתרגול</Link>
+            </>
+          ) : (
+            <>
+              <h2>ספריית התרגולים בדרך</h2>
+              <p className="muted">כאן יופיע בכל יום תרגול קצר שנבחר בשבילכם.</p>
+            </>
+          )}
         </div>
       </section>
 

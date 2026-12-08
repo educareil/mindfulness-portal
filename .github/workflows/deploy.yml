@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # בנייה לילית: עמודי תרגולים חדשים נכנסים לעמודים הסטטיים ול-sitemap
+  schedule:
+    - cron: '0 1 * * *'
 
 permissions:
   contents: read

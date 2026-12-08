@@ -1,0 +1,11 @@
+{
+  "name": "פורטל המיינדפולנס של Educare",
+  "short_name": "מיינדפולנס",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#005450",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

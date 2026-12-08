@@ -1,0 +1,39 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+
+import '@fontsource/assistant/hebrew-400.css';
+import '@fontsource/assistant/hebrew-700.css';
+import '@fontsource/assistant/latin-400.css';
+import '@fontsource/assistant/latin-700.css';
+import '@fontsource/secular-one/hebrew-400.css';
+import '@fontsource/secular-one/latin-400.css';
+import './styles/tokens.css';
+import './styles/base.css';
+
+import Layout from './app/Layout';
+import { sitePages } from './app/siteMap';
+import Home from './pages/Home';
+import ComingSoon from './pages/ComingSoon';
+import NotFound from './pages/NotFound';
+
+// basename תואם ל-base של Vite (שורש הדומיין או תת-תיקייה ב-GitHub Pages)
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter basename={basename}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          {sitePages
+            .filter((p) => p.path !== '/')
+            .map((p) => (
+              <Route key={p.path} path={p.path} element={<ComingSoon />} />
+            ))}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+);

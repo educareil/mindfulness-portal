@@ -1,0 +1,55 @@
+/* ספר המותג של Educare: צבעים, גופנים, רדיוסים, רווחים וצללים.
+   כל צבע בפורטל מגיע מכאן. לא מוסיפים צבעים מחוץ לפלטה. */
+:root {
+  /* צבעי מותג */
+  --edu-green-dark: #005450;   /* טקסט ומשטחים בולטים */
+  --edu-teal: #389483;         /* פוקוס, סימנים, טקסט מעל 24px */
+  --edu-green-light: #9ecf6f;  /* הדגשה במשורה */
+  --edu-yellow: #fece4f;       /* הדגשה במשורה */
+  --edu-orange: #f37447;       /* הדגשה במשורה */
+
+  /* ניטרליים */
+  --bg-page: #fbfaf6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f2;
+  --line: #dbe5e1;
+  --field-border: #6f8f8a;
+  --text: #005450;
+  --text-muted: #4a6e6a;
+  --link: #2a7366;
+  --footer-bg: #003b39;
+  --footer-text: #e8f2ef;
+
+  /* גופנים */
+  --font-display: 'Secular One', 'Assistant', sans-serif;
+  --font-body: 'Assistant', sans-serif;
+  --text-base: 18px;
+  --leading: 1.6;
+
+  /* רדיוסים */
+  --r-sm: 8px;
+  --r-field: 14px;
+  --r-card: 24px;
+  --r-surface: 40px;
+  --r-pill: 999px;
+
+  /* רווחים */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --content-max: 1120px;
+
+  /* צללים בגוון ירוק בלבד */
+  --shadow-sm: 0 1px 2px rgba(0, 84, 80, 0.08);
+  --shadow-card: 0 6px 20px -6px rgba(0, 84, 80, 0.18);
+  --shadow-lift: 0 18px 48px -12px rgba(0, 84, 80, 0.24);
+
+  --focus-ring: 0 0 0 3px var(--bg-surface), 0 0 0 5px var(--edu-teal);
+}

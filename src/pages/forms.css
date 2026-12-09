@@ -23,3 +23,21 @@
 .data-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-5); margin: 0 0 var(--s-5); }
 .data-list dt { font-weight: 700; }
 .data-list dd { margin: 0; }
+
+/* טפסים ציבוריים (הגשת פעילות, הצטרפות לאינדקס, הוספת מרחב) */
+.stack-form .field { display: flex; flex-direction: column; gap: var(--s-1); margin: 0; }
+.stack-form .field > label, .stack-form legend { font-weight: 700; font-size: 0.95rem; }
+.stack-form input:not([type='checkbox']), .stack-form select, .stack-form textarea {
+  font: inherit; font-size: 1rem; width: 100%; box-sizing: border-box;
+  padding: 10px var(--s-4); border-radius: var(--r-field);
+  border: 1.5px solid var(--field-border); background: var(--bg-surface); color: var(--text);
+}
+.stack-form input[dir='ltr'] { text-align: left; }
+.stack-form textarea { resize: vertical; line-height: 1.6; }
+.stack-form input:focus, .stack-form select:focus, .stack-form textarea:focus { outline: none; box-shadow: var(--focus-ring); }
+.stack-form .help { font-size: 0.85rem; color: var(--text-muted); }
+.stack-form .field-check { flex-direction: row; align-items: flex-start; gap: var(--s-2); }
+.stack-form .field-check input { width: 20px; height: 20px; margin: 3px 0 0; flex: 0 0 auto; }
+.stack-form .field-check label { font-weight: 400; }
+.stack-form .btn-primary { align-self: flex-start; }
+.banner { padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--bg-subtle); margin-bottom: var(--s-4); }

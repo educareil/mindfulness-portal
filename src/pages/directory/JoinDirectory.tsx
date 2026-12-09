@@ -119,7 +119,7 @@ export default function JoinDirectory() {
         <div className="field"><label htmlFor="w">אתר</label><input id="w" type="url" dir="ltr" placeholder="https://" value={v.website_url} onChange={(e) => set('website_url', e.target.value)} /></div>
         <div className="field field-check">
           <input id="eth" type="checkbox" required checked={v.ethics} onChange={(e) => set('ethics', e.target.checked)} />
-          <label htmlFor="eth">אני מצהיר שהפרטים נכונים, שאני עומד בקריטריונים ושאפעל לפי כללי האתיקה של הפורטל *</label>
+          <label htmlFor="eth">אני מצהיר שהפרטים נכונים, שאני עומד בקריטריונים ושאפעל לפי כללי האתיקה של הפורטל. *</label>
         </div>
         <button type="submit" className="btn btn-primary" disabled={state === 'saving'}>{state === 'saving' ? 'שולח...' : 'שליחת בקשה'}</button>
       </form>

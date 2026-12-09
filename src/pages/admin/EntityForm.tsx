@@ -97,7 +97,7 @@ export default function EntityForm() {
 
     const res = isNew
       ? await supabase.from(entity.table).insert(row).select('id').single()
-      : await supabase.from(entity.table).update(row).eq('id', id!).select('id').single();
+      : await supabase.from(entity.table).update(row).eq('id', id!).select('*').single();
     setSaving(false);
     if (res.error) {
       // הודעות ידידותיות לשגיאות מוכרות; הפרטים הטכניים נשארים בקונסול
@@ -109,12 +109,14 @@ export default function EntityForm() {
       return;
     }
     setMessage({ kind: 'ok', text: 'נשמר.' });
+    // שדות שהמערכת ממלאת בשמירה (מועד חידוש, תאריך פרסום) מוצגים מיד
+    if (!isNew && res.data) setValues(res.data as Values);
     if (isNew && res.data) navigate(`/admin/${entity.table}/${res.data.id}`, { replace: true, state: { saved: true, keepScroll: true } });
   };
 
   const remove = async () => {
     const { error } = await supabase.from(entity.table).delete().eq('id', id!);
-    if (error) setMessage({ kind: 'error', text: `המחיקה נכשלה (${error.message})` });
+    if (error) { console.error(error.message); setMessage({ kind: 'error', text: 'אופס, המחיקה נכשלה. נסו שוב.' }); }
     else navigate(`/admin/${entity.table}`);
   };
 

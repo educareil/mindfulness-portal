@@ -44,12 +44,12 @@ export const INSTRUCTOR_FIELDS =
 export const VENUE_FIELDS = 'id, name, kind, city, address, description, photos, contact, website_url';
 
 // קריטריונים להצטרפות. טיוטה עד אישור הוועדה המקצועית: לשנות כאן בלבד.
-export const CRITERIA: Record<Instructor['profile_type'], string[]> = {
-  teacher: ['סיום הכשרת מורים מוכרת במיינדפולנס (לדוגמה MBSR, MBCT או תוכנית חינוכית מובנית)', 'תרגול אישי מתמשך'],
-  therapist: ['רישיון או הסמכה במקצוע טיפולי', 'הכשרה מתועדת במיינדפולנס'],
-  academic: ['שיוך למוסד אקדמי או פרסומים בתחום המיינדפולנס'],
+export const CRITERIA: Record<Instructor['profile_type.'], string[]> = {
+  teacher: ['סיום הכשרת מורים מוכרת במיינדפולנס (לדוגמה MBSR, MBCT או תוכנית חינוכית מובנית).', 'תרגול אישי מתמשך.'],
+  therapist: ['רישיון או הסמכה במקצוע טיפולי.', 'הכשרה מתועדת במיינדפולנס.'],
+  academic: ['שיוך למוסד אקדמי או פרסומים בתחום המיינדפולנס.'],
 };
-export const CRITERIA_COMMON = ['התחייבות לכללי האתיקה של הפורטל', 'אישור הצוות לפני פרסום, וחידוש פעם בשנה'];
+export const CRITERIA_COMMON = ['התחייבות לכללי האתיקה של הפורטל.', 'אישור הצוות לפני פרסום, וחידוש פעם בשנה.'];
 
 // ערבוב קבוע לאורך הביקור, כדי שאף אחד לא יופיע תמיד ראשון
 export function shuffle<T extends { id: string }>(rows: T[]): T[] {

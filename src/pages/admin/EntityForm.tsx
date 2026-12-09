@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { entityByTable, type Field, type Option } from './entities';
+import LessonsEditor from './LessonsEditor';
 import '../forms.css';
 import './admin.css';
 
@@ -157,6 +158,7 @@ export default function EntityForm() {
           ))}
         </div>
       </form>
+      {entity.table === 'courses' && !isNew && <LessonsEditor courseId={id!} />}
     </section>
   );
 }
@@ -245,7 +247,7 @@ function FieldInput({ field: f, value, values, codes, onChange }: { field: Field
   }
 }
 
-function AudioField({ id, label, help, value, premium, onChange }: { id: string; label: string; help: React.ReactNode; value: string | null; premium: boolean; onChange: (v: unknown) => void }) {
+export function AudioField({ id, label, help, value, premium, onChange }: { id: string; label: string; help: React.ReactNode; value: string | null; premium: boolean; onChange: (v: unknown) => void }) {
   const [state, setState] = useState<'idle' | 'uploading' | 'error'>('idle');
   const upload = async (file: File | undefined) => {
     if (!file) return;

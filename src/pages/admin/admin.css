@@ -40,3 +40,14 @@
 .form-ok { color: var(--edu-green-dark); font-weight: 700; margin: 0; }
 .banner { padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--bg-subtle); margin-bottom: var(--s-4); }
 .form-error.banner { background: #fde3da; }
+
+.lessons-editor { margin-top: var(--s-6); }
+.lessons-editor h2 { margin-top: 0; }
+.lesson-admin-list { padding-inline-start: 1.4em; display: flex; flex-direction: column; gap: var(--s-2); }
+.lesson-admin-list li { padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+.lesson-admin-list li > span { display: inline-flex; }
+.lesson-admin-title { gap: var(--s-2); align-items: center; font-weight: 700; margin-inline-end: var(--s-4); }
+.lesson-admin-actions { display: inline-flex; flex-wrap: wrap; gap: var(--s-2); }
+.lesson-form { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1.5px solid var(--line); }
+.lesson-form h3 { margin: 0; }
+.admin-form input:not([type='checkbox']):not([type='file']) { font: inherit; font-size: 1rem; padding: 10px var(--s-4); border-radius: var(--r-field); border: 1.5px solid var(--field-border); background: var(--bg-surface); color: var(--text); }

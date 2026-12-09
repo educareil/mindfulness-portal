@@ -22,6 +22,9 @@ import Admin from './pages/Admin';
 import Library from './pages/practices/Library';
 import Knowledge from './pages/knowledge/Knowledge';
 import Events from './pages/events/Events';
+import Courses from './pages/courses/Courses';
+import CoursePage from './pages/courses/CoursePage';
+import LessonPage from './pages/courses/LessonPage';
 import Directory from './pages/directory/Directory';
 import InstructorPage from './pages/directory/InstructorPage';
 import JoinDirectory from './pages/directory/JoinDirectory';
@@ -36,7 +39,7 @@ import EntityList from './pages/admin/EntityList';
 import EntityForm from './pages/admin/EntityForm';
 import { AuthProvider, RequireAdmin, RequireAuth } from './lib/auth';
 
-const custom = new Set(['/', '/login', '/account', '/admin', '/practices', '/knowledge', '/events', '/events/submit', '/directory', '/directory/join', '/directory/venues', '/directory/venues/submit']);
+const custom = new Set(['/', '/login', '/account', '/admin', '/practices', '/knowledge', '/events', '/events/submit', '/courses', '/directory', '/directory/join', '/directory/venues', '/directory/venues/submit']);
 
 // basename תואם ל-base של Vite (שורש הדומיין או תת-תיקייה ב-GitHub Pages)
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -53,6 +56,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/practices/:id" element={<PracticePage />} />
           <Route path="/knowledge" element={<Knowledge />} />
           <Route path="/knowledge/:id" element={<ArticlePage />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:id" element={<CoursePage />} />
+          <Route path="/courses/:id/:lessonId" element={<LessonPage />} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/submit" element={<SubmitEvent />} />
           <Route path="/events/:id" element={<EventPage />} />

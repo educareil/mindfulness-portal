@@ -91,14 +91,18 @@ export const entities: Entity[] = [
     defaults: { status: 'draft', price_type: 'free', audiences: [] },
     fields: [
       { name: 'title', label: 'שם הקורס', type: 'text', required: true },
-      { name: 'description', label: 'תיאור', type: 'textarea' },
+      { name: 'description', label: 'תיאור', type: 'textarea', help: 'שורה ריקה בין פסקאות. כותרת ביניים: שורה שמתחילה ב-## ורווח.' },
+      { name: 'cover_url', label: 'קישור לתמונת שער', type: 'url' },
+      { name: 'level', label: 'רמה', type: 'select', options: [
+        { value: 'beginner', label: 'מתחילים' }, { value: 'intermediate', label: 'ביניים' }, { value: 'advanced', label: 'מתקדמים' },
+      ] },
       { name: 'audiences', label: 'קהל', type: 'codes', table: 'audiences' },
       { name: 'price_type', label: 'סוג', type: 'select', required: true, options: [
         { value: 'free', label: 'חינמי' }, { value: 'paid', label: 'בתשלום' },
       ] },
       { name: 'price_ils', label: 'מחיר מלא בש"ח', type: 'number' },
       { name: 'member_price_ils', label: 'מחיר למנויים בש"ח', type: 'number' },
-      { name: 'has_certificate', label: 'תעודה בסיום', type: 'boolean' },
+      { name: 'has_certificate', label: 'תעודה בסיום', type: 'boolean', help: 'הפקת תעודות תיבנה בשלב הקורסים בתשלום. בינתיים מוצגת הודעת סיום.' },
       { name: 'is_sample', label: 'תוכן לדוגמה', type: 'boolean' },
     ],
   },

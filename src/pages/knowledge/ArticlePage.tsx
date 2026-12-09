@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { renderBody } from '../../lib/text';
 import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
@@ -7,19 +8,6 @@ import { labelOf, useCodes } from '../../lib/practices';
 import { ARTICLE_FIELDS, KINDS, type Article } from './articles';
 import '../practices/practices.css';
 import './knowledge.css';
-
-// גוף המאמר: פסקאות מופרדות בשורה ריקה, שורה שמתחילה ב-"## " היא כותרת, שורות שמתחילות ב-"- " הן רשימה
-function renderBody(body: string): ReactNode[] {
-  return body.split(/\n{2,}/).map((block, i) => {
-    const t = block.trim();
-    if (t.startsWith('## ')) return <h2 key={i}>{t.slice(3)}</h2>;
-    const lines = t.split('\n');
-    if (lines.every((l) => l.trim().startsWith('- '))) {
-      return <ul key={i}>{lines.map((l, j) => <li key={j}>{l.trim().slice(2)}</li>)}</ul>;
-    }
-    return <p key={i}>{t}</p>;
-  });
-}
 
 export default function ArticlePage() {
   const { id } = useParams();

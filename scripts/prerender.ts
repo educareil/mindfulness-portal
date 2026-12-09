@@ -28,6 +28,7 @@ const entries: Entry[] = sitePages.map((p) => ({ path: p.path, title: p.path ===
 const dynamic = [
   { table: 'practices', status: 'published', fields: 'id,title,intro', prefix: '/practices', desc: (r: Row) => r.intro || `תרגול מיינדפולנס מונחה: ${r.title}` },
   { table: 'articles', status: 'published', fields: 'id,title,summary', prefix: '/knowledge', desc: (r: Row) => r.summary || `${r.title}: ידע ומחקר על מיינדפולנס` },
+  { table: 'courses', status: 'published', fields: 'id,title,description', prefix: '/courses', desc: (r: Row) => (r.description || `${r.title}: קורס מיינדפולנס`).slice(0, 160) },
   { table: 'instructors', status: 'approved', fields: 'id,title:name,bio', prefix: '/directory', desc: (r: Row) => (r.bio || `${r.title}: איש מקצוע במיינדפולנס`).slice(0, 160) },
   { table: 'venues', status: 'approved', fields: 'id,title:name,description', prefix: '/directory/venues', desc: (r: Row) => (r.description || `${r.title}: מרחב למיינדפולנס`).slice(0, 160) },
   { table: 'events', fields: 'id,title,description', prefix: '/events', status: 'approved', desc: (r: Row) => (r.description || `${r.title}: פעילות מיינדפולנס`).slice(0, 160) },

@@ -10,6 +10,7 @@ type AuthState = {
   profile: Profile | null;
   loading: boolean;
   signOut: () => Promise<void>;
+  updateDisplayName: (name: string) => Promise<boolean>;
 };
 
 const AuthContext = createContext<AuthState>({
@@ -17,6 +18,7 @@ const AuthContext = createContext<AuthState>({
   profile: null,
   loading: true,
   signOut: async () => {},
+  updateDisplayName: async () => false,
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -65,7 +67,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   };
 
-  return <AuthContext.Provider value={{ session, profile, loading, signOut }}>{children}</AuthContext.Provider>;
+  const updateDisplayName = async (name: string) => {
+    if (!profile) return false;
+    const { error } = await supabase.from('profiles').update({ display_name: name }).eq('id', profile.id);
+    if (error) {
+      console.error(error.message);
+      return false;
+    }
+    setProfile({ ...profile, display_name: name });
+    return true;
+  };
+
+  return <AuthContext.Provider value={{ session, profile, loading, signOut, updateDisplayName }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

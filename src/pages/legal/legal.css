@@ -1,0 +1,4 @@
+.legal { max-width: 760px; }
+.legal .article-body h2 { font-size: 1.3rem; margin-top: var(--s-6); }
+.legal .article-body ul { padding-inline-start: 1.4em; }
+.legal .article-body li { margin-bottom: var(--s-2); }

@@ -1,0 +1,28 @@
+.dir-tabs { display: flex; gap: var(--s-5); border-bottom: 1.5px solid var(--line); margin-bottom: var(--s-5); }
+.dir-tabs a { padding: var(--s-2) 0; font-weight: 700; color: var(--text-muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1.5px; }
+.dir-tabs a.on { color: var(--edu-green-dark); border-color: var(--edu-teal); }
+
+.person-card { display: flex; flex-direction: column; gap: var(--s-3); height: 100%; text-decoration: none; color: var(--text); }
+.person-card:hover { box-shadow: var(--shadow-lift); }
+.person-top { display: flex; gap: var(--s-3); align-items: center; }
+.person-top > span:last-child { display: flex; flex-direction: column; }
+.person-type { font-size: 0.88rem; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.avatar-initials { display: inline-flex; align-items: center; justify-content: center; background: var(--edu-green-light); color: var(--edu-green-dark); font-family: var(--font-display); font-size: 1.2rem; }
+.avatar-lg { width: 96px; height: 96px; font-size: 2rem; }
+.person-head { display: flex; gap: var(--s-5); align-items: center; margin-bottom: var(--s-3); }
+.person-head h1 { margin-bottom: var(--s-2); }
+
+.criteria { margin-block: var(--s-5); }
+.criteria h2 { font-size: 1.25rem; margin-top: 0; }
+.criteria h3 { font-size: 1rem; margin: var(--s-4) 0 var(--s-1); }
+.criteria ul { margin: 0; padding-inline-start: 1.3em; }
+
+.venue-card { padding-top: var(--s-4); }
+.venue-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); }
+.venue-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-2); margin-block: var(--s-4); }
+.venue-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); }
+
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
+.report-form { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-4); }
+.report-form textarea { font: inherit; padding: var(--s-2); border: 1.5px solid var(--field-border); border-radius: var(--r-field); }

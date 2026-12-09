@@ -40,6 +40,13 @@ do $$ declare blocked boolean := false; begin
   if not blocked then raise exception 'FAIL: אנונימי הצליח לפרסם משרה'; end if;
 end $$;
 
+do $$ declare blocked boolean := false; begin
+  begin
+    insert into public.reports (item_type, item_id, reason) values ('venue', gen_random_uuid(), 'ספאם');
+  exception when others then blocked := true; end;
+  if not blocked then raise exception 'FAIL: גולש אנונימי שלח דיווח'; end if;
+end $$;
+
 -- ===== משתמש רגיל =====
 reset role;
 set local role authenticated;
@@ -75,10 +82,26 @@ do $$ declare blocked boolean := false; begin
 end $$;
 
 -- הגשה ממתינה מותרת, אבל לא נראית לציבור
-insert into public.instructors (profile_type, name, submitted_by)
-  values ('teacher', 'הגשה ממתינה', '00000000-0000-0000-0000-00000000000b');
+insert into public.instructors (profile_type, name, submitted_by, ethics_accepted_at)
+  values ('teacher', 'הגשה ממתינה', '00000000-0000-0000-0000-00000000000b', now());
 do $$ begin
   if (select count(*) from public.instructors) <> 0 then raise exception 'FAIL: הגשה ממתינה נראית לפני אישור'; end if;
+end $$;
+
+-- הגשה בלי הצהרת אתיקה נחסמת
+do $$ declare blocked boolean := false; begin
+  begin
+    insert into public.instructors (profile_type, name, submitted_by)
+      values ('teacher', 'בלי אתיקה', '00000000-0000-0000-0000-00000000000b');
+  exception when others then blocked := true; end;
+  if not blocked then raise exception 'FAIL: הגשה לאינדקס בלי הצהרת אתיקה'; end if;
+end $$;
+
+-- דיווח: משתמש יכול לדווח, לא יכול לקרוא דיווחים
+insert into public.reports (item_type, item_id, reason, reporter_id)
+  values ('instructor', gen_random_uuid(), 'פרטים שגויים', '00000000-0000-0000-0000-00000000000b');
+do $$ begin
+  if (select count(*) from public.reports) <> 0 then raise exception 'FAIL: משתמש רגיל קורא דיווחים'; end if;
 end $$;
 
 -- ===== משתמש חסום =====
@@ -102,6 +125,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 do $$ begin
   if (select count(*) from public.practices) <> 2 then raise exception 'FAIL: מנהל לא רואה טיוטות'; end if;
   if (select count(*) from public.instructors where status = 'pending') <> 1 then raise exception 'FAIL: מנהל לא רואה הגשות ממתינות'; end if;
+  if (select count(*) from public.reports) <> 1 then raise exception 'FAIL: מנהל לא רואה דיווחים'; end if;
 end $$;
 
 reset role;

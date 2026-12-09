@@ -88,6 +88,11 @@ export default function EntityForm() {
     const row = cleanForSave(entity.fields, values);
     if (row.status === 'published' && !values.published_at) row.published_at = new Date().toISOString();
     if (entity.table === 'instructors' && row.status === 'approved' && !values.approved_at) row.approved_at = new Date().toISOString();
+    if (entity.table === 'instructors' && row.status === 'approved' && !row.renewal_due) {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() + 1);
+      row.renewal_due = d.toISOString().slice(0, 10);
+    }
     if (entity.table !== 'practices' && entity.table !== 'articles') delete row.published_at;
 
     const res = isNew

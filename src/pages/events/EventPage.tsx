@@ -7,6 +7,8 @@ import { EVENT_FIELDS, EVENT_KINDS, eventCity, fmtRange, googleCalendarUrl, type
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import './events.css';
+import '../directory/directory.css';
+import ReportButton from '../directory/ReportButton';
 
 export default function EventPage() {
   const { id } = useParams();
@@ -77,6 +79,7 @@ export default function EventPage() {
       {!e.is_educare && (
         <p className="muted small-meta">הפעילות מתפרסמת בלוח באחריות המארגנים. פרטים והרשמה מול המארגנים.</p>
       )}
+      <ReportButton itemType="event" itemId={e.id} />
     </article>
   );
 }

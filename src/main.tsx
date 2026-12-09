@@ -22,6 +22,12 @@ import Admin from './pages/Admin';
 import Library from './pages/practices/Library';
 import Knowledge from './pages/knowledge/Knowledge';
 import Events from './pages/events/Events';
+import Directory from './pages/directory/Directory';
+import InstructorPage from './pages/directory/InstructorPage';
+import JoinDirectory from './pages/directory/JoinDirectory';
+import Venues from './pages/directory/Venues';
+import VenuePage from './pages/directory/VenuePage';
+import SubmitVenue from './pages/directory/SubmitVenue';
 import EventPage from './pages/events/EventPage';
 import SubmitEvent from './pages/events/SubmitEvent';
 import ArticlePage from './pages/knowledge/ArticlePage';
@@ -30,7 +36,7 @@ import EntityList from './pages/admin/EntityList';
 import EntityForm from './pages/admin/EntityForm';
 import { AuthProvider, RequireAdmin, RequireAuth } from './lib/auth';
 
-const custom = new Set(['/', '/login', '/account', '/admin', '/practices', '/knowledge', '/events', '/events/submit']);
+const custom = new Set(['/', '/login', '/account', '/admin', '/practices', '/knowledge', '/events', '/events/submit', '/directory', '/directory/join', '/directory/venues', '/directory/venues/submit']);
 
 // basename תואם ל-base של Vite (שורש הדומיין או תת-תיקייה ב-GitHub Pages)
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -50,6 +56,12 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/events" element={<Events />} />
           <Route path="/events/submit" element={<SubmitEvent />} />
           <Route path="/events/:id" element={<EventPage />} />
+          <Route path="/directory" element={<Directory />} />
+          <Route path="/directory/join" element={<JoinDirectory />} />
+          <Route path="/directory/venues" element={<Venues />} />
+          <Route path="/directory/venues/submit" element={<SubmitVenue />} />
+          <Route path="/directory/venues/:id" element={<VenuePage />} />
+          <Route path="/directory/:id" element={<InstructorPage />} />
           <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
           <Route path="/admin/:entity" element={<RequireAdmin><EntityList /></RequireAdmin>} />

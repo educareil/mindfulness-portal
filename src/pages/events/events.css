@@ -1,0 +1,28 @@
+.events-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
+.events-head h1 { margin-bottom: var(--s-2); }
+
+.month-group { margin-top: var(--s-6); }
+.month-title { font-size: 1.3rem; margin-bottom: var(--s-3); }
+.event-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.event-card { display: flex; gap: var(--s-5); align-items: flex-start; text-decoration: none; color: var(--text); }
+.event-card:hover { box-shadow: var(--shadow-lift); }
+.event-date {
+  flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg-subtle); border-radius: var(--r-sm); padding: var(--s-2) 0;
+}
+.event-day { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; color: var(--edu-green-dark); }
+.event-mon { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+.event-main { display: flex; flex-direction: column; gap: var(--s-1); flex: 1; min-width: 0; }
+.event-when { font-size: 0.92rem; }
+.badge-educare { background: var(--edu-yellow); color: var(--edu-green-dark); }
+
+.event-facts { display: grid; gap: var(--s-3); margin-block: var(--s-5); }
+.event-facts > div { display: flex; gap: var(--s-4); }
+.event-facts dt { flex: 0 0 64px; font-weight: 700; color: var(--link); }
+.event-facts dd { margin: 0; }
+
+.narrow { max-width: 680px; }
+.stack-form { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-5); }
+.stack-form fieldset { border: 0; padding: 0; margin: 0; }
+.stack-form legend { font-weight: 700; margin-bottom: var(--s-2); padding: 0; }
+.selects .aud-select { margin-inline-start: 0; }

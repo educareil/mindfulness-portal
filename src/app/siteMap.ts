@@ -16,6 +16,7 @@ export const sitePages: SitePage[] = [
   { path: '/courses', title: 'קורסים', description: 'קורסי מבוא חינמיים וקורסים מוקלטים בתחום המיינדפולנס.', inNav: true },
   { path: '/directory', title: 'אנשי מקצוע', description: 'אינדקס מורים, מנחים ומטפלים בתחום המיינדפולנס.', inNav: true },
   { path: '/events', title: 'לוח פעילות', description: 'קורסים, סדנאות, הכשרות וריטריטים.', inNav: true },
+  { path: '/events/submit', title: 'פרסום פעילות', description: 'פרסום קורס, סדנה, הכשרה או ריטריט בלוח הפעילות של הפורטל.' },
   { path: '/magazine', title: 'מגזין', description: 'המגזין החודשי של פורטל המיינדפולנס.', inNav: true },
   { path: '/login', title: 'כניסה', description: 'כניסה לפורטל המיינדפולנס.' },
   { path: '/account', title: 'האזור האישי', description: 'התרגולים השמורים, ההתקדמות והמנוי שלך.' },

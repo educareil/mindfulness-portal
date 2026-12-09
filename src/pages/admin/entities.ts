@@ -10,7 +10,8 @@ export type Field =
   | { name: string; label: string; type: 'code'; table: 'practice_categories'; help?: string }
   | { name: string; label: string; type: 'tags'; help?: string }
   | { name: string; label: string; type: 'datetime' | 'date'; required?: boolean; help?: string }
-  | { name: string; label: string; type: 'audio'; help?: string };
+  | { name: string; label: string; type: 'audio'; help?: string }
+  | { name: string; label: string; type: 'ref'; table: 'instructors' | 'venues'; help?: string };
 
 export type Entity = {
   table: string;
@@ -141,10 +142,15 @@ export const entities: Entity[] = [
       { name: 'description', label: 'תיאור', type: 'textarea' },
       { name: 'starts_at', label: 'מתחיל', type: 'datetime', required: true },
       { name: 'ends_at', label: 'מסתיים', type: 'datetime' },
+      { name: 'is_online', label: 'מקוון', type: 'boolean' },
+      { name: 'city', label: 'עיר', type: 'text', help: 'באירוע פרונטלי' },
+      { name: 'venue_id', label: 'מרחב מהאינדקס', type: 'ref', table: 'venues', help: 'לא חובה. רק מרחבים מאושרים מופיעים.' },
+      { name: 'instructor_id', label: 'מנחה מהאינדקס', type: 'ref', table: 'instructors', help: 'לא חובה. רק אנשי מקצוע מאושרים מופיעים.' },
       { name: 'price_text', label: 'מחיר', type: 'text', help: 'טקסט חופשי, לדוגמה: 450 ש"ח' },
       { name: 'registration_url', label: 'קישור להרשמה', type: 'url' },
       { name: 'audiences', label: 'קהל', type: 'codes', table: 'audiences' },
       { name: 'is_educare', label: 'אירוע של Educare', type: 'boolean' },
+      { name: 'submitter_contact', label: 'פרטי קשר של המגיש', type: 'text', help: 'לא מוצג באתר' },
     ],
   },
   {

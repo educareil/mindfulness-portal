@@ -26,13 +26,14 @@ const entries: Entry[] = sitePages.map((p) => ({ path: p.path, title: p.path ===
 
 // תוכן מפורסם מ-Supabase: עמוד סטטי לכל פריט
 const dynamic = [
-  { table: 'practices', fields: 'id,title,intro', prefix: '/practices', desc: (r: Row) => r.intro || `תרגול מיינדפולנס מונחה: ${r.title}` },
-  { table: 'articles', fields: 'id,title,summary', prefix: '/knowledge', desc: (r: Row) => r.summary || `${r.title}: ידע ומחקר על מיינדפולנס` },
+  { table: 'practices', status: 'published', fields: 'id,title,intro', prefix: '/practices', desc: (r: Row) => r.intro || `תרגול מיינדפולנס מונחה: ${r.title}` },
+  { table: 'articles', status: 'published', fields: 'id,title,summary', prefix: '/knowledge', desc: (r: Row) => r.summary || `${r.title}: ידע ומחקר על מיינדפולנס` },
+  { table: 'events', fields: 'id,title,description', prefix: '/events', status: 'approved', desc: (r: Row) => (r.description || `${r.title}: פעילות מיינדפולנס`).slice(0, 160) },
 ];
-type Row = { id: string; title: string; intro?: string | null; summary?: string | null };
+type Row = { id: string; title: string; intro?: string | null; summary?: string | null; description?: string | null };
 for (const d of dynamic) {
   try {
-    const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${d.table}?select=${d.fields}&status=eq.published`, {
+    const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${d.table}?select=${d.fields}&status=eq.${d.status ?? 'published'}`, {
       headers: { apikey: env.VITE_SUPABASE_ANON_KEY },
     });
     if (!res.ok) {

@@ -54,6 +54,15 @@ export default function EntityForm() {
     });
   }, []);
 
+  // רשימות בחירה מטבלאות אחרות (מנחים, מרחבים)
+  useEffect(() => {
+    entity?.fields.forEach(async (f) => {
+      if (f.type !== 'ref') return;
+      const { data } = await supabase.from(f.table).select('id, name').eq('status', 'approved').order('name');
+      setCodes((c) => ({ ...c, [`ref:${f.table}`]: (data ?? []).map((r) => ({ value: r.id as string, label: r.name as string })) }));
+    });
+  }, [entity]);
+
   useEffect(() => {
     if (!entity) return;
     if (isNew) {
@@ -170,6 +179,15 @@ function FieldInput({ field: f, value, values, codes, onChange }: { field: Field
           <select id={id} required={required} value={String(value ?? '')} onChange={(e) => onChange(e.target.value || null)} aria-describedby={describedBy}>
             {!required && <option value="">לא נבחר</option>}
             {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>{help}
+        </div>
+      );
+    case 'ref':
+      return (
+        <div className="field">{label}
+          <select id={id} value={String(value ?? '')} onChange={(e) => onChange(e.target.value || null)} aria-describedby={describedBy}>
+            <option value="">לא נבחר</option>
+            {(codes[`ref:${f.table}`] ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>{help}
         </div>
       );

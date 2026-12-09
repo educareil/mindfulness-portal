@@ -44,7 +44,7 @@ export const INSTRUCTOR_FIELDS =
 export const VENUE_FIELDS = 'id, name, kind, city, address, description, photos, contact, website_url';
 
 // קריטריונים להצטרפות. טיוטה עד אישור הוועדה המקצועית: לשנות כאן בלבד.
-export const CRITERIA: Record<Instructor['profile_type.'], string[]> = {
+export const CRITERIA: Record<Instructor['profile_type'], string[]> = {
   teacher: ['סיום הכשרת מורים מוכרת במיינדפולנס (לדוגמה MBSR, MBCT או תוכנית חינוכית מובנית).', 'תרגול אישי מתמשך.'],
   therapist: ['רישיון או הסמכה במקצוע טיפולי.', 'הכשרה מתועדת במיינדפולנס.'],
   academic: ['שיוך למוסד אקדמי או פרסומים בתחום המיינדפולנס.'],

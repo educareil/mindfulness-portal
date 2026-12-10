@@ -12,7 +12,8 @@
   --bg-page: #fbfaf6;
   --bg-surface: #ffffff;
   --bg-subtle: #f1f5f2;
-  --line: #dbe5e1;
+  --line: #b7cbc5;           /* קווי הפרדה, מסגרות של תגיות ושבבי סינון */
+  --box-border: #8aa9a1;     /* מסגרת של תיבות וכרטיסים: נראית בבירור על הרקע */
   --field-border: #6f8f8a;
   --text: #005450;
   --text-muted: #4a6e6a;

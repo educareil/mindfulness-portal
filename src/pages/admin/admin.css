@@ -10,7 +10,7 @@
   background: var(--bg-surface);
   color: var(--text);
 }
-.table-wrap { overflow-x: auto; background: var(--bg-surface); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+.table-wrap { overflow-x: auto; background: var(--bg-surface); border: 1.5px solid var(--box-border); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
 .admin-table { width: 100%; border-collapse: collapse; }
 .admin-table th, .admin-table td { text-align: right; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
 .admin-table th { font-size: 0.9rem; color: var(--text-muted); }
@@ -38,7 +38,7 @@
 .admin-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
 .btn-danger { background: #9b2c0f; color: #fff; }
 .form-ok { color: var(--edu-green-dark); font-weight: 700; margin: 0; }
-.banner { padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--bg-subtle); margin-bottom: var(--s-4); }
+.banner { border: 1px solid var(--line); padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--bg-subtle); margin-bottom: var(--s-4); }
 .form-error.banner { background: #fde3da; }
 
 .lessons-editor { margin-top: var(--s-6); }

@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { Navigate, useLocation } from 'react-router-dom';
 import { supabase } from './supabase';
 
-type Profile = { id: string; display_name: string; role: 'user' | 'instructor' | 'admin'; is_blocked: boolean };
+type Profile = { id: string; display_name: string; role: 'user' | 'instructor' | 'admin'; is_blocked: boolean; welcome_sent_at: string | null };
 
 type AuthState = {
   session: Session | null;
@@ -49,14 +49,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     supabase
       .from('profiles')
-      .select('id, display_name, role, is_blocked')
+      .select('id, display_name, role, is_blocked, welcome_sent_at')
       .eq('id', userId)
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) console.error('שגיאה בטעינת הפרופיל', error.message);
-        setProfile((data as Profile) ?? null);
+        const prof = (data as Profile) ?? null;
+        setProfile(prof);
         setLoading(false);
+        // מייל ברוכים הבאים: פעם אחת, אחרי אישור המייל. השרת בודק ומונע כפילות.
+        if (prof && !prof.welcome_sent_at && session?.user.email_confirmed_at) {
+          const key = `welcome-tried-${prof.id}`;
+          let tried = false;
+          try { tried = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch { /* ignore */ }
+          if (!tried) supabase.functions.invoke('welcome-email').catch(() => {});
+        }
       });
     return () => {
       cancelled = true;

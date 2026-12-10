@@ -1,11 +1,15 @@
-# בנייה ופרסום ל-GitHub Pages בכל עדכון של הענף main, וגם בלחיצה ידנית.
+# האתר עצמו מתארח ב-Cloudflare Pages (פרויקט mindfulness-portal), שבונה ומפרסם בכל עדכון של main.
+# הקובץ הזה עושה שני דברים:
+# 1. מפרסם ב-GitHub Pages עמוד שמעביר מהכתובת הישנה (educareil.github.io/mindfulness-portal) לכתובת החדשה.
+# 2. בנייה לילית: מפעיל בנייה מחדש ב-Cloudflare, כדי שתוכן חדש ייכנס לעמודים הסטטיים ול-sitemap.
+#    דורש סוד בשם CF_DEPLOY_HOOK במאגר (קישור Deploy hook מהגדרות הפרויקט ב-Cloudflare).
 name: פרסום לאתר
 
 on:
   push:
     branches: [main]
+    paths: ['redirect/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
-  # בנייה לילית: עמודי תרגולים חדשים נכנסים לעמודים הסטטיים ול-sitemap
   schedule:
     - cron: '0 1 * * *'
 
@@ -19,26 +23,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  redirect-build:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    env:
-      # כל עוד אין דומיין מותאם, האתר מוגש מ-educareil.github.io/mindfulness-portal/
-      # כשהדומיין mindfulness.educare.co.il מוכן: לשנות ל-"/" ולהוסיף public/CNAME
-      VITE_BASE: /mindfulness-portal/
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: redirect
 
-  deploy:
-    needs: build
+  redirect-deploy:
+    needs: redirect-build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -46,3 +41,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  nightly-rebuild:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: הפעלת בנייה ב-Cloudflare
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "הסוד CF_DEPLOY_HOOK לא מוגדר, מדלגים"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "נשלחה בקשת בנייה"

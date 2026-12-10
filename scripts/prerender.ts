@@ -11,7 +11,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 // כתובת האתר המלאה לצורך sitemap
 const base = (process.env.VITE_BASE || '/').replace(/\/$/, '');
-const origin = process.env.SITE_ORIGIN || 'https://educareil.github.io';
+const origin = process.env.SITE_ORIGIN || (base ? 'https://educareil.github.io' : 'https://mindfulness.educare.co.il');
 
 function readEnv(file: string): Record<string, string> {
   if (!existsSync(file)) return {};

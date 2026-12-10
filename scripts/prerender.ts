@@ -60,7 +60,9 @@ for (const e of entries) {
   writeFileSync(join(dir, 'index.html'), html);
 }
 
-copyFileSync(join(dist, 'index.html'), join(dist, '404.html'));
+// ב-GitHub Pages (תת-תיקייה) 404.html משמש כמעבר לאפליקציה. ב-Cloudflare Pages (שורש) אין 404.html,
+// וכך כל כתובת שאין לה קובץ מקבלת את index.html עם קוד 200.
+if (base) copyFileSync(join(dist, 'index.html'), join(dist, '404.html'));
 
 const privatePaths = ['/login', '/account', '/admin'];
 const urls = entries.filter((e) => !privatePaths.includes(e.path)).map((e) => `  <url><loc>${origin}${base}${e.path === '/' ? '/' : e.path}</loc></url>`);

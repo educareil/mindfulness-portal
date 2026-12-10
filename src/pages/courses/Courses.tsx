@@ -36,7 +36,7 @@ export default function Courses() {
                 <Link to={`/courses/${c.id}`} className="card practice-card course-card">
                   {c.cover_url ? <img src={c.cover_url} alt="" className="course-cover" loading="lazy" /> : <span className="course-cover course-cover-blank" aria-hidden="true" />}
                   <span className="practice-meta">
-                    <span>{c.price_type === 'free' ? 'חינם' : 'בתשלום'}</span>
+                    <span>{c.is_dana ? 'בדאנה' : c.price_type === 'free' ? 'חינם' : 'בתשלום'}</span>
                     <span>{c.lessons?.[0]?.count ?? 0} שיעורים</span>
                   </span>
                   <span className="practice-title">{c.title}</span>

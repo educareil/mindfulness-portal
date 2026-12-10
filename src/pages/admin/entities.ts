@@ -102,6 +102,8 @@ export const entities: Entity[] = [
       ] },
       { name: 'price_ils', label: 'מחיר מלא בש"ח', type: 'number' },
       { name: 'member_price_ils', label: 'מחיר למנויים בש"ח', type: 'number' },
+      { name: 'is_dana', label: 'קורס בדאנה', type: 'boolean', help: 'צפייה פתוחה לכולם, עם הזמנה לתרומה לפי בחירה.' },
+      { name: 'youtube_playlist_id', label: 'מזהה פלייליסט ביוטיוב', type: 'text', help: 'לא חובה. לתיעוד בלבד.' },
       { name: 'has_certificate', label: 'תעודה בסיום', type: 'boolean', help: 'הפקת תעודות תיבנה בשלב הקורסים בתשלום. בינתיים מוצגת הודעת סיום.' },
       { name: 'is_sample', label: 'תוכן לדוגמה', type: 'boolean' },
     ],

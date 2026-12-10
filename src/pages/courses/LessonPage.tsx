@@ -72,6 +72,19 @@ export default function LessonPage() {
       <p className="muted lesson-pos">שיעור <bdi>{idx + 1}</bdi> מתוך <bdi>{lessons.length}</bdi>{lesson.duration_sec ? `, ${formatDuration(lesson.duration_sec)}` : ''}</p>
       <h1>{lesson.title}</h1>
 
+      {lesson.youtube_id && (
+        <div className="video-frame">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_id}?rel=0`}
+            title={`סרטון: ${lesson.title}`}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      )}
+
       {lesson.audio_path && (
         <div className="player card">
           {src ? <audio controls preload="none" src={src} style={{ width: '100%' }}>הדפדפן שלכם לא תומך בהשמעת שמע.</audio> : <p className="muted" style={{ margin: 0 }}>טוען הקלטה...</p>}

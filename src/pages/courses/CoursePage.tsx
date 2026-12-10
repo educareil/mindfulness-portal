@@ -5,7 +5,7 @@ import { useAuth } from '../../lib/auth';
 import { SITE_NAME } from '../../app/siteMap';
 import { formatDuration, LEVELS } from '../../lib/practices';
 import { renderBody } from '../../lib/text';
-import { COURSE_FIELDS, LESSON_FIELDS, loadCompleted, type Course, type Lesson } from './courses';
+import { COURSE_FIELDS, LESSON_FIELDS, loadCompleted, type Course, type Lesson, DONATE_URL } from './courses';
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import './courses.css';
@@ -51,7 +51,7 @@ export default function CoursePage() {
     <article className="container page practice-page">
       <p><Link to="/courses">קורסים</Link></p>
       <div className="practice-badges">
-        <span className="badge">{c.price_type === 'free' ? 'קורס חינמי' : 'קורס בתשלום'}</span>
+        <span className="badge">{c.is_dana ? 'קורס בדאנה' : c.price_type === 'free' ? 'קורס חינמי' : 'קורס בתשלום'}</span>
         {c.level && <span className="badge">{LEVELS[c.level] ?? c.level}</span>}
         {c.is_sample && <span className="badge">תוכן לדוגמה</span>}
       </div>
@@ -72,6 +72,15 @@ export default function CoursePage() {
         <div className="practice-actions">
           <Link to={`/courses/${c.id}/${next.id}`} className="btn btn-primary">{completed > 0 && pct < 100 ? 'המשך מהשיעור הבא' : 'התחלת הקורס'}</Link>
           {!session && <Link to="/login" className="btn btn-secondary">כניסה כדי לשמור התקדמות</Link>}
+        </div>
+      )}
+
+      {c.is_dana && (
+        <div className="notice dana-note">
+          <p style={{ margin: 0 }}>
+            הקורס ניתן בדאנה, ברוח מסורת הנתינה: הצפייה פתוחה לכולם, ומי שרוצה ויכול מוזמן לתמוך בעבודת העמותה בתרומה לפי בחירתו.{' '}
+            <a href={DONATE_URL} target="_blank" rel="noopener noreferrer">לתרומה<span className="visually-hidden"> (נפתח בחלון חדש)</span></a>
+          </p>
         </div>
       )}
 

@@ -2,8 +2,16 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { supabase } from '../../lib/supabase';
 import { AudioField } from './EntityForm';
 
-type Lesson = { id: string; position: number; title: string; body: string | null; audio_path: string | null; duration_sec: number | null; is_preview: boolean };
-const blank = { title: '', body: '', audio_path: null as string | null, duration_min: '', is_preview: false };
+type Lesson = { id: string; position: number; title: string; body: string | null; audio_path: string | null; youtube_id: string | null; duration_sec: number | null; is_preview: boolean };
+// קישור יוטיוב או מזהה סרטון בלבד: מחזיר את המזהה (11 תווים), או null
+function youtubeId(v: string): string | null {
+  const t = v.trim();
+  if (!t) return null;
+  const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) ?? t.match(/^([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : null;
+}
+
+const blank = { title: '', body: '', audio_path: null as string | null, youtube: '', duration_min: '', is_preview: false };
 
 // עריכת השיעורים של קורס: הוספה, עריכה, מחיקה ושינוי סדר
 export default function LessonsEditor({ courseId }: { courseId: string }) {
@@ -13,14 +21,14 @@ export default function LessonsEditor({ courseId }: { courseId: string }) {
   const [msg, setMsg] = useState<string | null>(null);
 
   const load = () =>
-    supabase.from('lessons').select('id, position, title, body, audio_path, duration_sec, is_preview').eq('course_id', courseId).order('position')
+    supabase.from('lessons').select('id, position, title, body, audio_path, youtube_id, duration_sec, is_preview').eq('course_id', courseId).order('position')
       .then(({ data }) => setLessons((data as Lesson[]) ?? []));
   useEffect(() => { load(); }, [courseId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = (l: Lesson | null) => {
     setMsg(null);
     setEditing(l ? l.id : 'new');
-    setForm(l ? { title: l.title, body: l.body ?? '', audio_path: l.audio_path, duration_min: l.duration_sec ? String(Math.round(l.duration_sec / 60)) : '', is_preview: l.is_preview } : blank);
+    setForm(l ? { title: l.title, body: l.body ?? '', audio_path: l.audio_path, youtube: l.youtube_id ?? '', duration_min: l.duration_sec ? String(Math.round(l.duration_sec / 60)) : '', is_preview: l.is_preview } : blank);
   };
 
   const save = async (e: FormEvent) => {
@@ -29,6 +37,7 @@ export default function LessonsEditor({ courseId }: { courseId: string }) {
       title: form.title.trim(),
       body: form.body.trim() || null,
       audio_path: form.audio_path,
+      youtube_id: youtubeId(form.youtube),
       duration_sec: form.duration_min ? Math.round(Number(form.duration_min) * 60) : null,
       is_preview: form.is_preview,
     };
@@ -88,6 +97,7 @@ export default function LessonsEditor({ courseId }: { courseId: string }) {
           <div className="field"><label htmlFor="lt">כותרת *</label><input id="lt" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
           <div className="field"><label htmlFor="lb">תוכן השיעור</label><textarea id="lb" rows={8} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} /><span className="help">שורה ריקה בין פסקאות. כותרת ביניים: שורה שמתחילה ב-## ורווח. רשימה: שורות שמתחילות במקף ורווח.</span></div>
           <AudioField id="la" label="קובץ שמע" help={null} value={form.audio_path} premium={false} onChange={(v) => setForm({ ...form, audio_path: (v as string | null) ?? null })} />
+          <div className="field"><label htmlFor="lyt">סרטון יוטיוב</label><input id="lyt" type="text" dir="ltr" value={form.youtube} onChange={(e) => setForm({ ...form, youtube: e.target.value })} aria-describedby="lyt-h" /><small id="lyt-h" className="muted">מדביקים את הקישור לסרטון, או רק את המזהה שלו (11 תווים).</small></div>
           <div className="field"><label htmlFor="ld">משך בדקות</label><input id="ld" type="number" min={0} dir="ltr" value={form.duration_min} onChange={(e) => setForm({ ...form, duration_min: e.target.value })} /></div>
           <div className="field field-check"><input id="lp" type="checkbox" checked={form.is_preview} onChange={(e) => setForm({ ...form, is_preview: e.target.checked })} /><label htmlFor="lp">שיעור לדוגמה (פתוח לכולם גם בקורס בתשלום)</label></div>
           <div className="lesson-admin-actions">

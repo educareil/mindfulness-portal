@@ -6,13 +6,14 @@ import './layout.css';
 
 export const DISCLAIMER = 'התוכן באתר אינו תחליף לייעוץ, אבחון או טיפול מקצועי.';
 
+const BASE = import.meta.env.BASE_URL;
+
 function Wordmark() {
-  // TODO: להחליף בקובץ הלוגו הרשמי (public/logos) כשיתקבל.
   return (
     <span className="wordmark">
-      <span className="wordmark-sun" aria-hidden="true" />
+      <img src={`${BASE}brand/mark.png`} alt="" width="68" height="38" className="wordmark-mark" />
       <span>
-        <span className="wordmark-title">מיינדפולנס</span>
+        <span className="wordmark-title">פורטל המיינדפולנס</span>
         <span className="wordmark-sub">המרכז לחינוך קשוב ואכפתי</span>
       </span>
     </span>
@@ -89,6 +90,7 @@ export default function Layout() {
 
       <footer className="site-footer">
         <div className="container footer-row">
+          <img src={`${BASE}brand/logo-he-on-color.png`} alt="המרכז לחינוך קשוב ואכפתי" width="88" height="90" className="footer-logo" />
           <p className="disclaimer">{DISCLAIMER}</p>
           <nav aria-label="קישורי תחתית">
             <ul>

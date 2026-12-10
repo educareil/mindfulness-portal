@@ -94,3 +94,10 @@ Dependabot פותח פעם בשבוע בקשות שינוי לעדכון ספר�
 - שדרוג Supabase ל-Pro.
 - חיבור שירות מיילים (Resend) לשליחת קישורי כניסה.
 - פרסום מסך ההסכמה של Google (Publish app), אחרי השלמת הלוגו, הדומיין ועמודי הפרטיות והתנאים.
+
+## מיילים
+
+- **מיילי כניסה והרשמה:** נשלחים מ-Supabase דרך Resend (SMTP: smtp.resend.com, פורט 465, משתמש resend). השולח: noreply@mail.educare.co.il. התבניות שמורות ב-supabase/templates ומוזנות ידנית ב-Supabase, Authentication, Emails, Templates.
+- **מייל ברוכים הבאים:** פונקציה בשם welcome-email (supabase/functions/welcome-email). האתר קורא לה אחרי כניסה ראשונה, והיא שולחת פעם אחת לכל משתמש, לפי העמודה welcome_sent_at בטבלת profiles. הסוד RESEND_API_KEY מוגדר ב-Edge Functions, Secrets. ההגדרה "Verify JWT with legacy secret" כבויה בכוונה: הפונקציה מאמתת את המשתמש בעצמה.
+- **מייל לא מגיע:** בודקים ב-Resend, Logs (https://resend.com/emails), ואת יומן הפונקציה ב-Supabase, Edge Functions, welcome-email, Logs.
+- **לשלוח שוב מייל ברוכים הבאים למשתמש:** ב-SQL Editor מאפסים לו את welcome_sent_at ל-null, והמייל יישלח בכניסה הבאה שלו.

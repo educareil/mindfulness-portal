@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { labelOf, useCodes } from '../../lib/practices';
 import { INSTRUCTOR_FIELDS, PROFILE_TYPES, initials, shuffle, type Instructor } from './directory';
-import DirectoryTabs from './DirectoryTabs';
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import '../events/events.css';
@@ -60,7 +59,6 @@ export default function Directory() {
         </div>
         <Link to="/directory/join" className="btn btn-secondary">הצטרפות לאינדקס</Link>
       </div>
-      <DirectoryTabs active="people" />
 
       <div className="search-box">
         <label htmlFor="q" className="visually-hidden">חיפוש</label>

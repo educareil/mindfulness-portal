@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { VENUE_FIELDS, VENUE_KINDS, shuffle, type Venue } from './directory';
-import DirectoryTabs from './DirectoryTabs';
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import '../events/events.css';
@@ -39,12 +38,11 @@ export default function Venues() {
     <section className="container page">
       <div className="events-head">
         <div>
-          <h1>מרחבים וריטריטים</h1>
+          <h1>מרחבים</h1>
           <p className="muted lead-small">מרחבי תרגול, מרכזי ריטריטים וקליניקות ברחבי הארץ.</p>
         </div>
         <Link to="/directory/venues/submit" className="btn btn-secondary">הוספת מרחב</Link>
       </div>
-      <DirectoryTabs active="venues" />
 
       <div className="kind-tabs selects">
         <button type="button" className={!kind ? 'filter-chip on' : 'filter-chip'} aria-pressed={!kind} onClick={() => setParam('kind', '')}>הכול</button>

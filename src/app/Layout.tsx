@@ -63,7 +63,10 @@ export default function Layout() {
             <ul>
               {navPages.map((p) => (
                 <li key={p.path}>
-                  <NavLink to={p.path}>{p.title}</NavLink>
+                  {/* "אנשי מקצוע" לא מסומן כפעיל בעמודי "מרחבים", שהכתובת שלהם מתחילה באותו נתיב */}
+                  {p.path === '/directory' && pathname.startsWith('/directory/venues')
+                    ? <Link to={p.path}>{p.title}</Link>
+                    : <NavLink to={p.path}>{p.title}</NavLink>}
                 </li>
               ))}
             </ul>

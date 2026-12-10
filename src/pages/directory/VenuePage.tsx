@@ -41,7 +41,7 @@ export default function VenuePage() {
 
   return (
     <article className="container page practice-page">
-      <p><Link to="/directory/venues">מרחבים וריטריטים</Link></p>
+      <p><Link to="/directory/venues">מרחבים</Link></p>
       <div className="practice-badges"><span className="badge">{VENUE_KINDS[r.kind]}</span></div>
       <h1>{r.name}</h1>
 

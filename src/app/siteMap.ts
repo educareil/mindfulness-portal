@@ -16,7 +16,7 @@ export const sitePages: SitePage[] = [
   { path: '/courses', title: 'קורסים', description: 'קורסי מבוא חינמיים וקורסים מוקלטים בתחום המיינדפולנס.', inNav: true },
   { path: '/directory', title: 'אנשי מקצוע', description: 'אינדקס מורים, מנחים ומטפלים בתחום המיינדפולנס.', inNav: true },
   { path: '/directory/join', title: 'הצטרפות לאינדקס', description: 'הצטרפות לאינדקס אנשי המקצוע במיינדפולנס: קריטריונים וטופס בקשה.' },
-  { path: '/directory/venues', title: 'מרחבים וריטריטים', description: 'מרחבי תרגול, מרכזי ריטריטים וקליניקות למיינדפולנס ברחבי הארץ.' },
+  { path: '/directory/venues', title: 'מרחבים', description: 'מרחבי תרגול, מרכזי ריטריטים וקליניקות למיינדפולנס ברחבי הארץ.', inNav: true },
   { path: '/directory/venues/submit', title: 'הוספת מרחב', description: 'הוספת מרחב תרגול או מרכז ריטריטים לאינדקס.' },
   { path: '/events', title: 'לוח פעילות', description: 'קורסים, סדנאות, הכשרות וריטריטים.', inNav: true },
   { path: '/events/submit', title: 'פרסום פעילות', description: 'פרסום קורס, סדנה, הכשרה או ריטריט בלוח הפעילות של הפורטל.' },

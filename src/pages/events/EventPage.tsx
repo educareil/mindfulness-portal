@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { SITE_NAME } from '../../app/siteMap';
 import { labelOf, useCodes } from '../../lib/practices';
-import { EVENT_FIELDS, EVENT_KINDS, eventCity, fmtRange, googleCalendarUrl, type EventRow } from './events';
+import { EVENT_FIELDS, EVENT_KINDS, eventCity, eventHost, fmtRange, googleCalendarUrl, type EventRow } from './events';
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import './events.css';
@@ -44,6 +44,7 @@ export default function EventPage() {
       <p><Link to="/events">לוח פעילות</Link></p>
       <div className="practice-badges">
         <span className="badge">{EVENT_KINDS[e.kind]}</span>
+        {e.method && <span className="badge"><bdi>{e.method}</bdi></span>}
         {e.is_educare && <span className="badge badge-educare">פעילות של Educare</span>}
         {past && <span className="badge">הפעילות הסתיימה</span>}
       </div>
@@ -52,7 +53,11 @@ export default function EventPage() {
       <dl className="card event-facts">
         <div><dt>מתי</dt><dd>{fmtRange(e)}</dd></div>
         <div><dt>איפה</dt><dd><bdi>{where}</bdi></dd></div>
-        {e.instructors && <div><dt>הנחיה</dt><dd><bdi>{e.instructors.name}</bdi></dd></div>}
+        {e.schedule_text && <div><dt>מועד המפגשים</dt><dd><bdi>{e.schedule_text}</bdi></dd></div>}
+        {eventHost(e) && (
+          <div><dt>הנחיה</dt><dd>{e.instructors ? <Link to={`/directory/${e.instructors.id}`}><bdi>{e.instructors.name}</bdi></Link> : <bdi>{eventHost(e)}</bdi>}</dd></div>
+        )}
+        {e.organizer_name && <div><dt>מארגנים</dt><dd><bdi>{e.organizer_name}</bdi></dd></div>}
         {e.price_text && <div><dt>מחיר</dt><dd><bdi>{e.price_text}</bdi></dd></div>}
         {e.audiences.length > 0 && <div><dt>קהל</dt><dd>{e.audiences.map((s) => labelOf(codes?.audiences, s)).join(', ')}</dd></div>}
       </dl>
@@ -77,7 +82,11 @@ export default function EventPage() {
       )}
 
       {!e.is_educare && (
-        <p className="muted small-meta">הפעילות מתפרסמת בלוח באחריות המארגנים. פרטים והרשמה מול המארגנים.</p>
+        <p className="muted small-meta">
+          {e.source_name
+            ? <>הפרטים נאספו ממקור ציבורי (<bdi>{e.source_name}</bdi>) ועשויים להשתנות. לפני שנרשמים, כדאי לבדוק מול המארגנים. מארגנים הפעילות ורוצים לתקן או להסיר אותה? אפשר לכתוב לנו דרך כפתור הדיווח.</>
+            : 'הפעילות מתפרסמת בלוח באחריות המארגנים. פרטים והרשמה מול המארגנים.'}
+        </p>
       )}
       <ReportButton itemType="event" itemId={e.id} />
     </article>

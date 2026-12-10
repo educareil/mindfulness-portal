@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useCodes } from '../../lib/practices';
-import { EVENT_FIELDS, EVENT_KINDS, eventCity, eventPlace, fmtDay, fmtMonth, fmtTime, type EventRow } from './events';
+import { EVENT_FIELDS, EVENT_KINDS, eventCity, eventHost, eventPlace, fmtDay, fmtMonth, fmtTime, type EventRow } from './events';
 import '../practices/practices.css';
 import '../knowledge/knowledge.css';
 import './events.css';
@@ -133,10 +133,11 @@ export default function Events() {
                           <span>{eventPlace(e)}</span>
                         </span>
                         <span className="practice-title">{e.title}</span>
-                        <span className="muted event-when">{fmtDay(e.starts_at)}, {fmtTime(e.starts_at)}</span>
+                        <span className="muted event-when">{e.time_known ? `${fmtDay(e.starts_at)}, ${fmtTime(e.starts_at)}` : fmtDay(e.starts_at)}{e.ends_at && !e.time_known && e.ends_at.slice(0, 10) !== e.starts_at.slice(0, 10) ? ` עד ${fmtDay(e.ends_at)}` : ''}</span>
                         <span className="practice-tags">
                           {e.is_educare && <span className="badge badge-educare">Educare</span>}
-                          {e.instructors && <span className="badge"><bdi>{e.instructors.name}</bdi></span>}
+                          {e.method && <span className="badge"><bdi>{e.method}</bdi></span>}
+                          {(eventHost(e) || e.organizer_name) && <span className="badge"><bdi>{eventHost(e) ?? e.organizer_name}</bdi></span>}
                           {e.price_text && <span className="badge"><bdi>{e.price_text}</bdi></span>}
                         </span>
                       </span>

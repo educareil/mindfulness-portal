@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { entityByTable } from './entities';
 import './admin.css';
@@ -12,6 +12,18 @@ export default function EntityList() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [filter, setFilter] = useState('');
   const [error, setError] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  // הודעה אחרי שמירה בטופס. נעלמת אחרי כמה שניות, ולא חוזרת ברענון
+  const [flash, setFlash] = useState<string>((location.state as { flash?: string } | null)?.flash ?? '');
+  useEffect(() => {
+    if (!flash) return;
+    window.scrollTo({ top: 0 });
+    navigate(location.pathname, { replace: true, state: null });
+    const t = setTimeout(() => setFlash(''), 5000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!entity) return;
@@ -44,6 +56,7 @@ export default function EntityList() {
         </select>
       </label>
 
+      <p role="status" className={flash ? 'form-ok banner' : 'visually-hidden'}>{flash}</p>
       {error && <p role="alert" className="form-error">שגיאה בטעינה: {error}</p>}
       {rows === null ? (
         <p className="muted">טוען...</p>

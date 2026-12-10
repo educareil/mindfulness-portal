@@ -109,10 +109,9 @@ export default function EntityForm() {
       setMessage({ kind: 'error', text });
       return;
     }
-    setMessage({ kind: 'ok', text: 'נשמר.' });
-    // שדות שהמערכת ממלאת בשמירה (מועד חידוש, תאריך פרסום) מוצגים מיד
-    if (!isNew && res.data) setValues(res.data as Values);
-    if (isNew && res.data) navigate(`/admin/${entity.table}/${res.data.id}`, { replace: true, state: { saved: true, keepScroll: true } });
+    // אחרי שמירה מוצלחת חוזרים לרשימה, ושם מוצגת הודעה קצרה
+    const title = String((res.data as Values | null)?.[entity.titleField] ?? values[entity.titleField] ?? '');
+    navigate(`/admin/${entity.table}`, { state: { flash: title ? `השינויים ב"${title}" נשמרו.` : 'השינויים נשמרו.' } });
   };
 
   const remove = async () => {

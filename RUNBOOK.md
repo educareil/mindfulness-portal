@@ -9,16 +9,20 @@
 | קוד האתר | GitHub, מאגר educareil/mindfulness-portal | חשבון educareil (מייל ראשי shami@, מייל גיבוי hello@) |
 | מסד נתונים, משתמשים, קבצים | Supabase, ארגון Educare IL, פרויקט mindfulness-portal | shami@ ו-hello@ (שניהם Owner) |
 | כניסה עם Google | Google Cloud, פרויקט mindfulness-portal | shami@ |
-| האתר החי | https://educareil.github.io/mindfulness-portal/ | פתוח לכולם |
+| האתר החי | https://mindfulness.educare.co.il | פתוח לכולם |
+| אירוח האתר | Cloudflare, חשבון shami@educare.co.il, פרויקט Pages בשם mindfulness-portal | shami@ |
+| רשומת הכתובת (CNAME) | Wix, דומיין educare.co.il: הרשומה mindfulness מפנה ל-mindfulness-portal.pages.dev | מנהל הדומיין ב-Wix |
+| הכתובת הישנה | educareil.github.io/mindfulness-portal מעבירה לכתובת החדשה | GitHub Pages |
 
 קודי השחזור של hello@ ושל חשבון GitHub שמורים אצל המנהלת האדמיניסטרטיבית ואצל המנכ"ל.
 
 ## האתר לא נטען
 
-1. **בדיקת הפרסום האחרון:** נכנסים ל-https://github.com/educareil/mindfulness-portal/actions ובוחרים "פרסום לאתר".
-2. **אם הריצה האחרונה עם איקס אדום:** לוחצים עליה ורואים איזה שלב נכשל. אפשר להחזיר את הגרסה הקודמת (ראו "החזרת גרסה").
-3. **אם כל הריצות ירוקות:** בודקים בהגדרות GitHub Pages ש-Source מוגדר ל-GitHub Actions: https://github.com/educareil/mindfulness-portal/settings/pages
-4. **אם יש תקלה כללית ב-GitHub:** https://www.githubstatus.com
+1. **בדיקת הבנייה האחרונה:** נכנסים ל-Cloudflare, Workers & Pages, הפרויקט mindfulness-portal, הלשונית Deployments.
+2. **אם הבנייה האחרונה נכשלה:** לוחצים עליה ורואים את היומן. אפשר להחזיר גרסה קודמת בלחיצה: ליד בנייה קודמת שהצליחה, שלוש נקודות ואז "Rollback to this deployment".
+3. **אם הכתובת לא נפתחת בכלל:** בודקים ב-Wix שרשומת ה-CNAME בשם mindfulness עדיין מפנה ל-mindfulness-portal.pages.dev, וב-Cloudflare, בלשונית Custom domains, שהכתובת במצב Active.
+4. **תקלה כללית:** https://www.cloudflarestatus.com
+5. **בדיקות הקוד** (בדיקות הרשאה ובנייה) עדיין רצות ב-GitHub: https://github.com/educareil/mindfulness-portal/actions
 
 ## אי אפשר להיכנס לאתר
 
@@ -89,5 +93,4 @@ Dependabot פותח פעם בשבוע בקשות שינוי לעדכון ספר�
 
 - שדרוג Supabase ל-Pro.
 - חיבור שירות מיילים (Resend) לשליחת קישורי כניסה.
-- דומיין mindfulness.educare.co.il: רשומת CNAME, קובץ public/CNAME, VITE_BASE="/" ב-deploy.yml, ועדכון הכתובות ב-Supabase וב-Google.
 - פרסום מסך ההסכמה של Google (Publish app), אחרי השלמת הלוגו, הדומיין ועמודי הפרטיות והתנאים.

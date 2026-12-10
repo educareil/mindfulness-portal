@@ -23,7 +23,9 @@ export default function Knowledge() {
       .order('published_at', { ascending: false })
       .then(({ data, error }) => {
         if (error) setError(true);
-        setArticles((data as Article[]) ?? []);
+        // סדר כרונולוגי לפי שנת הפרסום של המחקר, מהחדש לישן. פריטים בלי שנה בסוף.
+        const sorted = ((data as Article[]) ?? []).slice().sort((x, y) => (y.source_year ?? -1) - (x.source_year ?? -1));
+        setArticles(sorted);
       });
   }, []);
 

@@ -12,6 +12,7 @@ export type Course = {
   has_certificate: boolean;
   is_sample: boolean;
   is_dana: boolean;
+  content_kind: 'course' | 'content';
   youtube_playlist_id: string | null;
 };
 export type Lesson = {
@@ -26,7 +27,7 @@ export type Lesson = {
   is_preview: boolean;
 };
 
-export const COURSE_FIELDS = 'id, title, description, cover_url, audiences, level, price_type, price_ils, has_certificate, is_sample, is_dana, youtube_playlist_id';
+export const COURSE_FIELDS = 'id, title, description, cover_url, audiences, level, price_type, price_ils, has_certificate, is_sample, is_dana, youtube_playlist_id, content_kind';
 export const LESSON_FIELDS = 'id, course_id, position, title, body, audio_path, youtube_id, duration_sec, is_preview';
 
 export const DONATE_URL = 'https://www.educare.co.il/donate';

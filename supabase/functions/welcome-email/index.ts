@@ -38,6 +38,13 @@ function link(href: string, title: string, text: string) {
 </a></td></tr>`;
 }
 
+// שם התצוגה של נרשם במייל הוא כברירת מחדל החלק שלפני ה-@. במקרה כזה פותחים ב"שלום," בלי שם.
+function greetName(name: string | null | undefined, email: string): string | null {
+  const n = (name ?? '').trim();
+  if (!n || n.toLowerCase() === email.split('@')[0].toLowerCase()) return null;
+  return n;
+}
+
 function html(name: string | null) {
   const hello = name ? `שלום ${esc(name)},` : 'שלום,';
   return `<!doctype html>
@@ -106,7 +113,7 @@ Deno.serve(async (req) => {
       from: FROM,
       to: [user.email],
       subject: 'ברוכים הבאים לפורטל המיינדפולנס',
-      html: html(rows[0].display_name ?? null),
+      html: html(greetName(rows[0].display_name, user.email)),
     }),
   });
   if (!res.ok) {

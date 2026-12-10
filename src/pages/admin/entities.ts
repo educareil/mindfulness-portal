@@ -139,7 +139,7 @@ export const entities: Entity[] = [
     singular: 'אירוע',
     titleField: 'title',
     statusOptions: review,
-    defaults: { status: 'pending', kind: 'workshop', audiences: [] },
+    defaults: { status: 'pending', kind: 'workshop', audiences: [], time_known: true },
     fields: [
       { name: 'title', label: 'שם האירוע', type: 'text', required: true },
       { name: 'kind', label: 'סוג', type: 'select', required: true, options: [
@@ -153,6 +153,12 @@ export const entities: Entity[] = [
       { name: 'city', label: 'עיר', type: 'text', help: 'באירוע פרונטלי.' },
       { name: 'venue_id', label: 'מרחב מהאינדקס', type: 'ref', table: 'venues', help: 'לא חובה. רק מרחבים מאושרים מופיעים.' },
       { name: 'instructor_id', label: 'מנחה מהאינדקס', type: 'ref', table: 'instructors', help: 'לא חובה. רק אנשי מקצוע מאושרים מופיעים.' },
+      { name: 'host_name', label: 'שם המנחה (טקסט חופשי)', type: 'text', help: 'כשהמנחה לא באינדקס.' },
+      { name: 'organizer_name', label: 'ארגון מארגן', type: 'text' },
+      { name: 'method', label: 'שיטה', type: 'text', help: 'לדוגמה: MBSR, MBCT, ריטריט שתיקה.' },
+      { name: 'schedule_text', label: 'מועד המפגשים', type: 'text', help: 'לדוגמה: רביעי 18:00-20:30.' },
+      { name: 'time_known', label: 'שעת ההתחלה ידועה', type: 'boolean', help: 'כשלא מסומן, באתר יוצג רק התאריך.' },
+      { name: 'source_name', label: 'מקור המידע', type: 'text', help: 'כשהפעילות נאספה ממקור ציבורי. מוצג באתר.' },
       { name: 'price_text', label: 'מחיר', type: 'text', help: 'טקסט חופשי, לדוגמה: 450 ש"ח.' },
       { name: 'registration_url', label: 'קישור להרשמה', type: 'url' },
       { name: 'audiences', label: 'קהל', type: 'codes', table: 'audiences' },

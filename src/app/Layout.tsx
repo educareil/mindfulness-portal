@@ -11,10 +11,12 @@ const BASE = import.meta.env.BASE_URL;
 function Wordmark() {
   return (
     <span className="wordmark">
-      <img src={`${BASE}brand/mark.png`} alt="" width="68" height="38" className="wordmark-mark" />
+      <span className="wordmark-logo" aria-hidden="true">
+        <img src={`${BASE}brand/mark.png`} alt="" width="34" height="19" />
+      </span>
       <span>
         <span className="wordmark-title">פורטל המיינדפולנס</span>
-        <span className="wordmark-sub">המרכז לחינוך קשוב ואכפתי</span>
+        <span className="wordmark-sub">של Educare</span>
       </span>
     </span>
   );
@@ -39,7 +41,7 @@ export default function Layout() {
       <a className="skip-link" href="#main">דילוג לתוכן</a>
 
       <header className="site-header">
-        <div className="container header-row">
+        <div className="header-bar header-row">
           <Link to="/" className="brand" aria-label={`${SITE_NAME}, דף הבית`}>
             <Wordmark />
           </Link>
@@ -69,14 +71,14 @@ export default function Layout() {
               {session ? (
                 <>
                   {profile?.role === 'admin' && (
-                    <Link to="/admin" className="btn btn-secondary btn-sm">ניהול</Link>
+                    <Link to="/admin" className="btn btn-sm btn-ghost-light">ניהול</Link>
                   )}
-                  <Link to="/account" className="btn btn-primary btn-sm">האזור האישי</Link>
+                  <Link to="/account" className="btn btn-sm btn-sun">האזור האישי</Link>
                 </>
               ) : (
                 <>
-                  <Link to="/login" className="btn btn-secondary btn-sm">כניסה</Link>
-                  <Link to="/login?mode=signup" className="btn btn-primary btn-sm">הצטרפות חינם</Link>
+                  <Link to="/login" className="btn btn-sm btn-ghost-light">כניסה</Link>
+                  <Link to="/login?mode=signup" className="btn btn-sm btn-sun">הצטרפות חינם</Link>
                 </>
               )}
             </div>

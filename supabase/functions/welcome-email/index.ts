@@ -1,7 +1,8 @@
 // מייל ברוכים הבאים לפורטל, נשלח פעם אחת למשתמש אחרי שאישר את המייל או נכנס עם Google.
 // האתר קורא לפונקציה אחרי כניסה. הפונקציה בודקת מי המשתמש לפי ההתחברות שלו,
 // מסמנת welcome_sent_at בפעולה אטומית (כדי לא לשלוח פעמיים), ושולחת דרך Resend.
-// סודות: RESEND_API_KEY (מוגדר ב-Supabase). SUPABASE_URL, SUPABASE_ANON_KEY ו-SUPABASE_SERVICE_ROLE_KEY מסופקים אוטומטית.
+// סודות: RESEND_API_KEY (מוגדר ב-Supabase). SUPABASE_URL ומפתח הניהול (SUPABASE_SECRET_KEYS או SUPABASE_SERVICE_ROLE_KEY) מסופקים אוטומטית.
+// בדיקת ה-JWT בשער כבויה (verify_jwt = false): הפונקציה מאמתת את המשתמש בעצמה עם auth.getUser.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const SITE = 'https://mindfulness.educare.co.il';
@@ -16,6 +17,15 @@ function cors(req: Request) {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
   };
+}
+
+// מפתח הניהול: במערכת המפתחות החדשה SUPABASE_SECRET_KEYS (JSON), ואם אין, המפתח הישן
+function adminKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+    if (keys.default) return keys.default;
+  } catch { /* ignore */ }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -72,13 +82,13 @@ Deno.serve(async (req) => {
   if (!auth) return reply(401, { error: 'no auth' });
 
   const url = Deno.env.get('SUPABASE_URL')!;
-  const userClient = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } });
-  const { data: { user } } = await userClient.auth.getUser();
+  const admin = createClient(url, adminKey(), { auth: { persistSession: false } });
+  const token = auth.replace(/^Bearer\s+/i, '');
+  const { data: { user } } = await admin.auth.getUser(token);
   if (!user?.email) return reply(401, { error: 'no user' });
   // רק אחרי אישור המייל (בכניסה עם Google המייל מאושר מראש)
   if (!user.email_confirmed_at) return reply(200, { sent: false, reason: 'not confirmed' });
 
-  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   // סימון אטומי: רק קריאה אחת תצליח לעדכן שורה שעוד לא סומנה
   const { data: rows, error } = await admin
     .from('profiles')

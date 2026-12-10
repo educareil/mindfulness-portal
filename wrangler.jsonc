@@ -1,0 +1,11 @@
+// אירוח האתר ב-Cloudflare (Workers עם קבצים סטטיים).
+// הבנייה רצה ב-Cloudflare מתוך המאגר: npm run build, והתוצאה בתיקייה dist.
+// כתובת שאין לה קובץ מקבלת את index.html, והאפליקציה מטפלת בה.
+{
+  "name": "mindfulness-portal",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
